@@ -24,15 +24,27 @@ export function Explore() {
         <div>
           <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.17em] text-[#a99aff]"><Sparkles size={14} /> The curiosity collection</div>
           <h2 className="display text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Explore the <span className="gradient-text">possibilities.</span></h2>
-          <p className="mt-3 text-sm text-[#9298ad]">Browse 500+ thought experiments across science, space, humanity, history, and tomorrow.</p>
+          <p className="mt-3 text-sm text-[#9298ad]">Browse 2,000+ thought experiments across science, space, humanity, history, and tomorrow.</p>
         </div>
         <div className="relative w-full md:max-w-[310px]">
           <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7d849b]" />
-          <input className="input-dark" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search 500+ what-if questions..." aria-label="Search questions" />
+          <input className="input-dark" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search 2,000+ what-if questions..." aria-label="Search questions" />
           {search && <button onClick={() => setSearch("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9298ad]"><X size={15} /></button>}
         </div>
       </div>
-      <div id="categories" className="mb-7 flex scroll-mt-28 flex-wrap gap-2">
+
+      <div className="mb-8 rounded-2xl border border-white/10 bg-white/[.025] p-5 sm:p-6">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div><p className="text-xs font-bold uppercase tracking-[.16em] text-[#b9adff]">Popular questions</p><h3 className="display mt-1 text-xl font-semibold tracking-[-.03em]">Start with a big what-if</h3></div>
+          <span className="text-[11px] text-[#858ba0]">Popular picks · editorial selection</span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {["what-if-earth-stopped-spinning","what-if-the-moon-disappeared","what-if-humans-lived-200-years","what-if-we-travelled-at-light-speed","what-if-dinosaurs-never-went-extinct","what-if-ai-managed-our-cities"].map((slug) => {
+            const question = allQuestions.find((item) => item.slug === slug);
+            return question ? <Link key={slug} href={`/${slug}/`} className="rounded-full border border-white/10 bg-white/[.035] px-3 py-2 text-xs text-[#b8bdce] transition hover:border-[#a99aff]/50 hover:text-[#c8bdff]">{question.title}</Link> : null;
+          })}
+        </div>
+      </div>\n      <div id="categories" className="mb-7 flex scroll-mt-28 flex-wrap gap-2">
         {categories.map((category) => <button key={category} onClick={() => setActive(category)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${active === category ? "border-[#a99aff]/50 bg-[#a99aff]/15 text-[#d2caff]" : "border-white/10 bg-white/[.025] text-[#9ba1b5] hover:border-white/20 hover:text-white"}`}>{category}</button>)}
       </div>
       <div className="mb-4 flex items-center justify-between text-xs text-[#858ba0]"><span>Showing {filtered.length} of {allQuestions.length} questions</span><span>Every card opens a full question page</span></div>
