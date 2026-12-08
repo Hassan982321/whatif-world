@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Sparkles, Zap } from "lucide-react";
 import { Explore } from "@/components/explore";
-import { questions } from "@/lib/questions";
+import { allQuestions } from "@/lib/expanded-questions";
 
 export default function HomePage() {
-  const featured = questions.find((q) => q.featured) ?? questions[0];
+  const featured = allQuestions.find((q) => q.featured) ?? questions[0];
   return (
     <main>
       <section className="relative pt-20 pb-16 sm:pt-28 sm:pb-24">
