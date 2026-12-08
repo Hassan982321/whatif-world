@@ -1,43 +1,94 @@
 "use client";
 
-import Script from "next/script";
+import { useEffect } from "react";
+
+function addExternalScript(src: string, id: string, target: HTMLElement = document.body) {
+  if (document.getElementById(id)) return;
+  const script = document.createElement("script");
+  script.id = id;
+  script.src = src;
+  script.async = true;
+  script.setAttribute("data-cfasync", "false");
+  target.appendChild(script);
+}
 
 export function AdsterraPopunder() {
-  return <Script id="adsterra-popunder" src="https://abscloud.org/1/4ddf3400cd2d649995f4ac19c8ff72fa" strategy="beforeInteractive" data-cfasync="false" />;
+  useEffect(() => {
+    addExternalScript("https://abscloud.org/1/4ddf3400cd2d649995f4ac19c8ff72fa", "adsterra-popunder-script", document.head);
+  }, []);
+  return null;
 }
 
 export function AdsterraSocialBar() {
-  return <Script id="adsterra-social-bar" src="https://bauval.org/14/3868eb5fe63c549ef5f1f467a224fbb0" strategy="afterInteractive" data-cfasync="false" />;
+  useEffect(() => {
+    addExternalScript("https://bauval.org/14/3868eb5fe63c549ef5f1f467a224fbb0", "adsterra-social-bar-script");
+  }, []);
+  return null;
 }
 
 export function AdsterraNativeBanner() {
+  useEffect(() => {
+    const wrapper = document.getElementById("adsterra-native-wrapper");
+    if (!wrapper || document.getElementById("adsterra-native-script")) return;
+    addExternalScript(
+      "https://bauval.org/21/1a6d57b81c610aad879c4787e2df6ae1",
+      "adsterra-native-script",
+      wrapper
+    );
+  }, []);
+
   return (
-    <div className="ad-native mx-auto my-10 w-full max-w-[760px] overflow-hidden rounded-xl border border-white/10 bg-white/[.025] p-3 text-center">
+    <div id="adsterra-native-wrapper" className="ad-native mx-auto my-10 w-full max-w-[760px] overflow-hidden rounded-xl border border-white/10 bg-white/[.025] p-3 text-center">
       <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.16em] text-[#858ba0]">Advertisement</p>
-      <Script id="adsterra-native-banner" src="https://bauval.org/21/1a6d57b81c610aad879c4787e2df6ae1" strategy="afterInteractive" async fetchPriority="high" data-cfasync="false" />
       <div id="container-1a6d57b81c610aad879c4787e2df6ae1" />
     </div>
   );
 }
 
+function loadConfiguredBanner(key: string, height: number, width: number, scriptId: string, src: string) {
+  if (document.getElementById(scriptId)) return;
+  const options = document.createElement("script");
+  options.id = scriptId + "-options";
+  options.text = "window.atOptions = { key: '" + key + "', format: 'iframe', height: " + height + ", width: " + width + ", params: {} };";
+  document.head.appendChild(options);
+  addExternalScript(src, scriptId);
+}
+
 export function AdsterraBanner468() {
+  useEffect(() => {
+    loadConfiguredBanner(
+      "f0532aab9f0157d40f38a821bd67d01b",
+      60,
+      468,
+      "adsterra-468-script",
+      "https://bauval.org/22/f0532aab9f0157d40f38a821bd67d01b"
+    );
+  }, []);
+
   return (
     <div className="my-8 flex min-h-[90px] items-center justify-center overflow-hidden px-3">
       <div className="w-full max-w-[468px] text-center">
         <p className="mb-1 text-[10px] uppercase tracking-[.15em] text-[#858ba0]">Advertisement</p>
-        <Script id="adsterra-468-options" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: "window.atOptions = { key: 'f0532aab9f0157d40f38a821bd67d01b', format: 'iframe', height: 60, width: 468, params: {} };" }} />
-        <Script id="adsterra-468-script" src="https://bauval.org/22/f0532aab9f0157d40f38a821bd67d01b" strategy="afterInteractive" data-cfasync="false" />
+        <div id="adsterra-468-slot" className="flex min-h-[60px] items-center justify-center" />
       </div>
     </div>
   );
 }
 
 export function AdsterraSideBanner() {
+  useEffect(() => {
+    loadConfiguredBanner(
+      "68d80573d47ad9747c6fc820b1f8a62f",
+      600,
+      160,
+      "adsterra-160-script",
+      "https://bauval.org/22/68d80573d47ad9747c6fc820b1f8a62f"
+    );
+  }, []);
+
   return (
     <aside className="ad-side-rail" aria-label="Advertisement">
       <p className="mb-2 text-center text-[10px] uppercase tracking-[.15em] text-[#858ba0]">Advertisement</p>
-      <Script id="adsterra-160-options" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: "window.atOptions = { key: '68d80573d47ad9747c6fc820b1f8a62f', format: 'iframe', height: 600, width: 160, params: {} };" }} />
-      <Script id="adsterra-160-script" src="https://bauval.org/22/68d80573d47ad9747c6fc820b1f8a62f" strategy="afterInteractive" data-cfasync="false" />
     </aside>
   );
 }
