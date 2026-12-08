@@ -40,20 +40,7 @@ export const questions: Question[] = [
     ],
     takeaway: "The Moon is more than a beautiful object in the sky: it is an important partner in Earth's natural systems."
   },
-  {
-    slug: "what-if-humans-lived-200-years",
-    title: "Could Humans Ever Live for 200 Years?",
-    category: "Humanity",
-    readTime: "7 min read",
-    excerpt: "No verified human has ever lived to 200. What does science actually know about the limits of human lifespan, ageing, and future longevity research?",
-    intro: "A 200-year human lifespan is not something modern medicine can achieve, and there is no proven treatment that can make people live that long. The longest well-documented human lifespan is just over 122 years. Scientists study ageing, cell damage, genetics, and age-related disease, but extending healthy human life to 200 years remains speculation—not an established scientific possibility.",
-    sections: [
-      { heading: "What has human longevity actually reached?", body: "The best-documented record for a human lifespan is 122 years and 164 days. Claims of people living far beyond verified records require strong documentation. At present, no reliable evidence shows that humans can reach 200 years." },
-      { heading: "What are scientists researching?", body: "Researchers investigate processes linked to ageing, including cellular damage, inflammation, DNA repair, and diseases that become more common with age. This work may help people stay healthier for longer, but results in laboratory studies or animals do not prove that human lifespans can be doubled." },
-      { heading: "Could future medicine change the limit?", body: "Future discoveries might prevent or treat some age-related diseases and improve healthy life expectancy. However, reaching 200 years would require breakthroughs that have not been demonstrated in humans. It should be treated as a speculative question, not a prediction." }
-    ],
-    takeaway: "Living to 200 years is not currently scientifically achievable or proven. Ageing research is real and promising, but claims about doubling the human lifespan go far beyond the evidence available today."
-  },
+
   {
     slug: "what-if-we-travelled-at-light-speed",
     title: "What If Humans Could Travel at Light Speed?",
