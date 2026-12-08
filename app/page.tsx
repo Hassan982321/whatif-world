@@ -12,9 +12,9 @@ export default function HomePage() {
         <div className="container relative text-center">
           <div className="eyebrow mx-auto"><span className="eyebrow-dot" /> Your curiosity starts here</div>
           <h1 className="display mx-auto mt-7 max-w-[980px] text-5xl font-semibold leading-[1.04] tracking-[-.07em] sm:text-7xl lg:text-[88px]">Ask bigger.<br className="hidden sm:block" /> <span className="gradient-text">Imagine beyond.</span></h1>
-          <p className="mx-auto mt-7 max-w-[650px] text-base leading-8 text-[#a0a6b9] sm:text-lg">What if the world worked differently? Explore more than 500 thought-provoking questions, discover science-backed ideas, and follow your curiosity into the unknown.</p>
+          <p className="mx-auto mt-7 max-w-[650px] text-base leading-8 text-[#a0a6b9] sm:text-lg">What if the world worked differently? Explore more than 2,000 thought-provoking questions, discover science-backed ideas, and follow your curiosity into the unknown.</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <a href="#explore" className="primary-btn">Explore 500+ questions <ArrowRight size={16} /></a>
+            <a href="#explore" className="primary-btn">Explore 2,000+ questions <ArrowRight size={16} /></a>
             <Link href={`/${featured.slug}/`} className="secondary-btn">Read featured question <ArrowUpRight size={15} /></Link>
           </div>
           <div className="mx-auto mt-14 grid max-w-[720px] grid-cols-3 gap-3">
