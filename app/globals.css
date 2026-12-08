@@ -104,3 +104,22 @@ html[data-theme="light"] .text-\[\#a0a6b9\], html[data-theme="light"] .text-\[\#
 .theme-toggle { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:40px; padding:0 12px; border:1px solid var(--line); border-radius:12px; color:var(--text); background:rgba(255,255,255,.045); font-size:12px; font-weight:700; cursor:pointer; transition:background .2s,border-color .2s; }
 .theme-toggle:hover { background:rgba(155,135,255,.12); border-color:rgba(155,135,255,.4); }
 @media(max-width:520px) { .theme-toggle span { display:none; } .theme-toggle { width:40px; padding:0; } }
+
+
+/* Adsterra ad placement */
+.ad-side-rail {
+  position: fixed;
+  z-index: 30;
+  top: 150px;
+  right: max(12px, calc((100vw - 1450px) / 2));
+  width: 160px;
+  min-height: 620px;
+  text-align: center;
+}
+.ad-native { min-height: 120px; }
+@media (max-width: 1450px) {
+  .ad-side-rail { display: none; }
+}
+@media (max-width: 640px) {
+  .ad-native { margin-block: 28px; padding: 10px; }
+}
