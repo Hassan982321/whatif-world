@@ -9,9 +9,11 @@ export const metadata: Metadata = {
     default: "WhatIf World — Explore the Power of What If",
     template: "%s | WhatIf World"
   },
-  description: "Explore fascinating what-if questions about science, space, humanity, history, and the future. Think beyond the ordinary.",
-  keywords: ["what if", "thought experiments", "science questions", "space facts", "future scenarios", "curiosity"],
+  description: "Explore 500+ what-if questions and thought experiments about science, space, technology, humanity, history, and the future. Discover clear explanations and imagine new possibilities.",
+  keywords: ["what if questions", "what if", "500 what if questions", "thought experiments", "science questions", "space questions", "technology questions", "future scenarios", "history questions", "curiosity"],
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   icons: { icon: "/favicon.svg" },
+  twitter: { card: "summary_large_image", title: "WhatIf World — 500+ What If Questions", description: "Explore 500+ fascinating what-if questions across science, space, humanity, history, and the future." },
   openGraph: {
     title: "WhatIf World — Explore the Power of What If",
     description: "Curiosity starts with one question. Explore extraordinary possibilities.",
