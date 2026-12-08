@@ -3,14 +3,15 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, ArrowUpRight, Sparkles, Atom, Telescope, Users, Cpu, BookOpen, Clock3, X } from "lucide-react";
-import { categories, questions } from "@/lib/questions";
+import { categories } from "@/lib/questions";
+import { allQuestions } from "@/lib/expanded-questions";
 
-const icons: Record<string, typeof Atom> = { Science: Atom, Space: Telescope, Humanity: Users, Future: Cpu, History: BookOpen };
+const icons: Record<string, typeof Atom> = { Science: Atom, Space: Telescope, Humanity: Users, Future: Cpu, History: BookOpen, Technology: Cpu };
 
 export function Explore() {
   const [active, setActive] = useState<string>("All");
   const [search, setSearch] = useState("");
-  const filtered = useMemo(() => questions.filter((q) => {
+  const filtered = useMemo(() => allQuestions.filter((q) => {
     const matchesCategory = active === "All" || q.category === active;
     const term = search.trim().toLowerCase();
     const matchesSearch = !term || q.title.toLowerCase().includes(term) || q.excerpt.toLowerCase().includes(term) || q.category.toLowerCase().includes(term);
