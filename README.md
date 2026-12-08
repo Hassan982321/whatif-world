@@ -36,7 +36,13 @@ The static website is generated in the `out` directory.
 5. Set the build output directory to `out`.
 6. Deploy.
 
+After Git integration is enabled, each new commit pushed to the `main` branch can trigger an automatic production deployment. Check the Cloudflare Deployments tab to confirm the latest commit was built successfully.
+
 No environment variables are required.
+
+## SEO checks
+
+After the site is deployed on its final domain, check that `/robots.txt` and `/sitemap.xml` are publicly accessible. Submit the sitemap URL in Google Search Console to help Google discover the question pages.
 
 ## Add content
 
