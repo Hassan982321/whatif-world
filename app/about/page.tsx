@@ -3,8 +3,15 @@ import Link from "next/link";
 import { ArrowRight, Compass, Lightbulb, Sparkles } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "Learn about WhatIf World: a place built for curiosity, imagination, and thoughtful exploration."
+  title: "About WhatIf World",
+  description: "Learn about WhatIf World, an educational destination for curious minds exploring science, space, technology, humanity, history, and possible futures.",
+  alternates: { canonical: "/about/" },
+  openGraph: {
+    title: "About WhatIf World",
+    description: "Our mission is to make curiosity, thoughtful questions, and clear explanations accessible to everyone.",
+    type: "website",
+    url: "/about/"
+  }
 };
 
 const values = [
