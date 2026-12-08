@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   },
   description: "Explore fascinating what-if questions about science, space, humanity, history, and the future. Think beyond the ordinary.",
   keywords: ["what if", "thought experiments", "science questions", "space facts", "future scenarios", "curiosity"],
+  icons: { icon: "/favicon.svg" },
   openGraph: {
     title: "WhatIf World — Explore the Power of What If",
     description: "Curiosity starts with one question. Explore extraordinary possibilities.",
