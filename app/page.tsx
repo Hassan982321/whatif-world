@@ -1,7 +1,25 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Sparkles, Zap, Orbit, BookOpen, Telescope, BrainCircuit } from "lucide-react";
 import { Explore } from "@/components/explore";
 import { allQuestions } from "@/lib/expanded-questions";
+
+export const metadata: Metadata = {
+  title: "What If Questions: Science, Space, Technology & the Future",
+  description: "Browse more than 2,000 what-if questions and thought experiments. Explore science, space, technology, humanity, history, and future scenarios with clear, approachable explanations.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "What If Questions: Explore WhatIf World",
+    description: "Discover thought-provoking what-if questions about science, space, technology, humanity, history, and the future.",
+    type: "website",
+    url: "/"
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "What If Questions | WhatIf World",
+    description: "Explore more than 2,000 thought experiments and what-if questions."
+  }
+};
 
 export default function HomePage() {
   const featured = allQuestions.find((q) => q.featured) ?? allQuestions[0];
@@ -20,7 +38,7 @@ export default function HomePage() {
           <div className="mx-auto mt-14 grid max-w-[720px] grid-cols-3 gap-3">
             <div className="rounded-2xl border border-white/[.08] bg-white/[.025] px-3 py-5"><BookOpen className="mx-auto mb-2 text-[#b9adff]" size={19}/><strong className="display block text-2xl sm:text-3xl">{allQuestions.length}+</strong><span className="mt-1 block text-[10px] uppercase tracking-[.13em] text-[#858ba0] sm:text-xs">Questions</span></div>
             <div className="rounded-2xl border border-white/[.08] bg-white/[.025] px-3 py-5"><Telescope className="mx-auto mb-2 text-[#80dfe9]" size={19}/><strong className="display block text-2xl sm:text-3xl">6</strong><span className="mt-1 block text-[10px] uppercase tracking-[.13em] text-[#858ba0] sm:text-xs">Categories</span></div>
-            <div className="rounded-2xl border border-white/[.08] bg-white/[.025] px-3 py-5"><BrainCircuit className="mx-auto mb-2 text-[#b9adff]" size={19}/><strong className="display block text-2xl sm:text-3xl">∞</strong><span className="mt-1 block text-[10px] uppercase tracking-[.13em] text-[#858ba0] sm:text-xs">Possibilities</span></div>
+            <div className="rounded-2xl border border-white/[.08] bg-white/[.025] px-3 py-5"><BrainCircuit className="mx-auto mb-2 text-[#b9aaff]" size={19}/><strong className="display block text-2xl sm:text-3xl">∞</strong><span className="mt-1 block text-[10px] uppercase tracking-[.13em] text-[#858ba0] sm:text-xs">Possibilities</span></div>
           </div>
           <div className="mt-9 flex items-center justify-center gap-2 text-xs text-[#81889d]"><Sparkles size={14} className="text-[#b9adff]" /> Curiosity-powered discoveries <span className="mx-1">·</span><Zap size={14} className="text-[#80dfe9]" /> New perspectives</div>
         </div>
