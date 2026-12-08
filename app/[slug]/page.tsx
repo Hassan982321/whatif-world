@@ -15,7 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: question.title,
     description: question.excerpt,
-    openGraph: { title: question.title, description: question.excerpt, type: "article" }
+    alternates: { canonical: `/${question.slug}/` },
+    openGraph: { title: question.title, description: question.excerpt, type: "article", url: `/${question.slug}/` }
   };
 }
 
@@ -24,8 +25,14 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
   const question = allQuestions.find((item) => item.slug === slug);
   if (!question) notFound();
   const related = allQuestions.filter((item) => item.slug !== slug && item.category === question.category).slice(0, 3);
+  const structuredData = [
+    { "@context": "https://schema.org", "@type": "Article", headline: question.title, description: question.excerpt, mainEntityOfPage: `https://whatif-world.pages.dev/${question.slug}/`, author: { "@type": "Organization", name: "WhatIf World" }, publisher: { "@type": "Organization", name: "WhatIf World" } },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://whatif-world.pages.dev/" }, { "@type": "ListItem", position: 2, name: question.category, item: "https://whatif-world.pages.dev/#categories" }, { "@type": "ListItem", position: 3, name: question.title, item: `https://whatif-world.pages.dev/${question.slug}/` }] },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: question.title, acceptedAnswer: { "@type": "Answer", text: question.intro } }, ...question.sections.map((section) => ({ "@type": "Question", name: section.heading, acceptedAnswer: { "@type": "Answer", text: section.body } }))] }
+  ];
   return (
     <main className="container max-w-[850px] pt-12 sm:pt-20">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <Link href="/#explore" className="mb-10 inline-flex items-center gap-2 text-sm text-[#9ba1b5] transition hover:text-white"><ArrowLeft size={15} /> Back to explore</Link>
       <div className="mb-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[.15em] text-[#b9adff]"><Sparkles size={14} /> Thought experiment</div>
       <span className="pill">{question.category}</span>
@@ -35,7 +42,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
         <p className="text-xs font-bold uppercase tracking-[.15em] text-[#c6baff]">Imagine this</p>
         <p className="display mt-4 text-xl leading-relaxed text-[#e7e6f4] sm:text-2xl">{question.excerpt}</p>
       </div>
-      <article className="article-content">
+      <article className="article-content" itemScope itemType="https://schema.org/Article">
         <p className="text-lg leading-[1.9] text-[#d0d3df]">{question.intro}</p>
         {question.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}
         <div className="takeaway"><strong className="mb-2 block text-xs uppercase tracking-[.15em] text-[#8fe0df]">The big takeaway</strong>{question.takeaway}</div>
