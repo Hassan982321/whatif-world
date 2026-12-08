@@ -14,7 +14,7 @@ export function Explore() {
   const filtered = useMemo(() => allQuestions.filter((q) => {
     const matchesCategory = active === "All" || q.category === active;
     const term = search.trim().toLowerCase();
-    const matchesSearch = !term || q.title.toLowerCase().includes(term) || q.excerpt.toLowerCase().includes(term) || q.category.toLowerCase().includes(term);
+    const matchesSearch = !term || q.title.toLowerCase().includes(term) || q.excerpt.toLowerCase().includes(term) || q.category.toLowerCase().includes(term) || q.intro.toLowerCase().includes(term) || q.sections.some((section) => section.heading.toLowerCase().includes(term) || section.body.toLowerCase().includes(term));
     return matchesCategory && matchesSearch;
   }), [active, search]);
 
@@ -24,18 +24,18 @@ export function Explore() {
         <div>
           <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[.17em] text-[#a99aff]"><Sparkles size={14} /> The curiosity collection</div>
           <h2 className="display text-3xl font-semibold tracking-[-.045em] sm:text-4xl">Explore the <span className="gradient-text">possibilities.</span></h2>
-          <p className="mt-3 text-sm text-[#9298ad]">Big questions. Unexpected answers. Endless rabbit holes.</p>
+          <p className="mt-3 text-sm text-[#9298ad]">Browse 500+ thought experiments across science, space, humanity, history, and tomorrow.</p>
         </div>
         <div className="relative w-full md:max-w-[310px]">
           <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7d849b]" />
-          <input className="input-dark" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search a what-if question..." aria-label="Search questions" />
+          <input className="input-dark" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search 500+ what-if questions..." aria-label="Search questions" />
           {search && <button onClick={() => setSearch("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9298ad]"><X size={15} /></button>}
         </div>
       </div>
       <div id="categories" className="mb-7 flex scroll-mt-28 flex-wrap gap-2">
         {categories.map((category) => <button key={category} onClick={() => setActive(category)} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${active === category ? "border-[#a99aff]/50 bg-[#a99aff]/15 text-[#d2caff]" : "border-white/10 bg-white/[.025] text-[#9ba1b5] hover:border-white/20 hover:text-white"}`}>{category}</button>)}
       </div>
-      <div className="mb-4 flex items-center justify-between text-xs text-[#858ba0]"><span>{filtered.length} thought experiments</span><span>Curiosity, one click away</span></div>
+      <div className="mb-4 flex items-center justify-between text-xs text-[#858ba0]"><span>Showing {filtered.length} of {allQuestions.length} questions</span><span>Every card opens a full question page</span></div>
       {filtered.length ? <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((q, i) => {
           const Icon = icons[q.category] || Atom;
