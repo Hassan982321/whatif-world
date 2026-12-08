@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock3, Sparkles } from "lucide-react";
 import { allQuestions } from "@/lib/expanded-questions";
+import { AdsterraBanner468, AdsterraNativeBanner, AdsterraSideBanner } from "@/components/adsterra-ads";
 
 export function generateStaticParams() {
   return allQuestions.map((question) => ({ slug: question.slug }));
@@ -44,11 +45,14 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
         <p className="text-xs font-bold uppercase tracking-[.15em] text-[#c6baff]">Imagine this</p>
         <p className="display mt-4 text-xl leading-relaxed text-[#e7e6f4] sm:text-2xl">{question.excerpt}</p>
       </div>
+      <AdsterraBanner468 />
+      <AdsterraSideBanner />
       <article className="article-content" itemScope itemType="https://schema.org/Article">
         <p className="text-lg leading-[1.9] text-[#d0d3df]">{question.intro}</p>
         {question.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}
         <div className="takeaway"><strong className="mb-2 block text-xs uppercase tracking-[.15em] text-[#8fe0df]">The big takeaway</strong>{question.takeaway}</div>
       </article>
+      <AdsterraNativeBanner />
       <div className="section-line mt-12 pt-8">
         <p className="mb-5 text-xs font-bold uppercase tracking-[.16em] text-[#9298ad]">Keep exploring</p>
         {related.length ? <div className="grid gap-3 sm:grid-cols-2">{related.map((item) => <Link key={item.slug} href={`/${item.slug}/`} className="rounded-xl border border-white/10 bg-white/[.03] p-4 transition hover:border-[#a99aff]/40"><span className="text-[10px] font-bold uppercase tracking-wider text-[#b9adff]">{item.category}</span><span className="mt-2 block font-semibold leading-snug">{item.title}</span><span className="mt-3 flex items-center gap-1 text-xs text-[#9298ad]">Read thought experiment <ArrowRight size={12} /></span></Link>)}</div> : <Link href="/#explore" className="secondary-btn">Explore all questions <ArrowRight size={14} /></Link>}
