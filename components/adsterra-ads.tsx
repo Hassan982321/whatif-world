@@ -25,9 +25,7 @@ export function AdsterraBanner468() {
     <div className="my-8 flex min-h-[90px] items-center justify-center overflow-hidden px-3">
       <div className="w-full max-w-[468px] text-center">
         <p className="mb-1 text-[10px] uppercase tracking-[.15em] text-[#858ba0]">Advertisement</p>
-        <Script id="adsterra-468-options" strategy="afterInteractive">{{
-          __html: "window.atOptions = { key: 'f0532aab9f0157d40f38a821bd67d01b', format: 'iframe', height: 60, width: 468, params: {} };"
-        }}</Script>
+        <Script id="adsterra-468-options" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: "window.atOptions = { key: 'f0532aab9f0157d40f38a821bd67d01b', format: 'iframe', height: 60, width: 468, params: {} };" }} />
         <Script id="adsterra-468-script" src="https://bauval.org/22/f0532aab9f0157d40f38a821bd67d01b" strategy="afterInteractive" data-cfasync="false" />
       </div>
     </div>
@@ -38,9 +36,7 @@ export function AdsterraSideBanner() {
   return (
     <aside className="ad-side-rail" aria-label="Advertisement">
       <p className="mb-2 text-center text-[10px] uppercase tracking-[.15em] text-[#858ba0]">Advertisement</p>
-      <Script id="adsterra-160-options" strategy="afterInteractive">{{
-        __html: "window.atOptions = { key: '68d80573d47ad9747c6fc820b1f8a62f', format: 'iframe', height: 600, width: 160, params: {} };"
-      }}</Script>
+      <Script id="adsterra-160-options" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: "window.atOptions = { key: '68d80573d47ad9747c6fc820b1f8a62f', format: 'iframe', height: 600, width: 160, params: {} };" }} />
       <Script id="adsterra-160-script" src="https://bauval.org/22/68d80573d47ad9747c6fc820b1f8a62f" strategy="afterInteractive" data-cfasync="false" />
     </aside>
   );
