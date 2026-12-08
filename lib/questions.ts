@@ -1,7 +1,7 @@
 export type Question = {
   slug: string;
   title: string;
-  category: "Science" | "Space" | "Humanity" | "Future" | "History";
+  category: "Science" | "Space" | "Humanity" | "Future" | "History" | "Technology";
   readTime: string;
   excerpt: string;
   featured?: boolean;
@@ -182,4 +182,4 @@ export const questions: Question[] = [
   }
 ];
 
-export const categories = ["All", "Science", "Space", "Humanity", "Future", "History"] as const;
+export const categories = ["All", "Science", "Space", "Humanity", "Future", "History", "Technology"] as const;
