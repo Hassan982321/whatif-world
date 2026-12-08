@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { questions } from "@/lib/questions";
+import { allQuestions } from "@/lib/expanded-questions";
 
 const baseUrl = "https://whatif-world.pages.dev";
 
@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: baseUrl, changeFrequency: "weekly" as const, priority: 1 },
     { url: `${baseUrl}/about/`, changeFrequency: "monthly" as const, priority: 0.5 }
   ];
-  const articles = questions.map((question) => ({
+  const articles = allQuestions.map((question) => ({
     url: `${baseUrl}/${question.slug}/`,
     changeFrequency: "monthly" as const,
     priority: 0.8
