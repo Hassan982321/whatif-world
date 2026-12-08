@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Sparkles, Zap, Orbit, BookOpen, Telescope, BrainCircuit } from "lucide-react";
 import { Explore } from "@/components/explore";
 import { allQuestions } from "@/lib/expanded-questions";
-import { AdsterraBanner468, AdsterraNativeBanner, AdsterraSideBanner, AdsterraSmartlink } from "@/components/adsterra-ads";
+import { AdsterraBanner468, AdsterraNativeBanner, AdsterraSmartlink } from "@/components/adsterra-ads";
 
 export const metadata: Metadata = {
   title: "What If Questions: Science, Space, Technology & the Future",
@@ -45,7 +45,6 @@ export default function HomePage() {
         </div>
       </section>
       <AdsterraBanner468 />
-      <AdsterraSideBanner />
       <section className="container pb-16 sm:pb-20">
         <Link href={`/${featured.slug}/`} className="feature-card group block p-7 sm:p-10">
           <div className="relative z-10 grid items-center gap-8 md:grid-cols-[1.2fr_.8fr]">
