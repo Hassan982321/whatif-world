@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { allQuestions } from "@/lib/expanded-questions";
 
+export const dynamic = "force-static";
+
 const baseUrl = "https://whatif-world.pages.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
