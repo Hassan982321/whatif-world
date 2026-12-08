@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Sparkles, Zap, Orbit, BookOpen, Telescope, BrainCircuit } from "lucide-react";
 import { Explore } from "@/components/explore";
 import { allQuestions } from "@/lib/expanded-questions";
+import { AdsterraBanner468, AdsterraNativeBanner, AdsterraSideBanner, AdsterraSmartlink } from "@/components/adsterra-ads";
 
 export const metadata: Metadata = {
   title: "What If Questions: Science, Space, Technology & the Future",
@@ -43,6 +44,8 @@ export default function HomePage() {
           <div className="mt-9 flex items-center justify-center gap-2 text-xs text-[#81889d]"><Sparkles size={14} className="text-[#b9adff]" /> Curiosity-powered discoveries <span className="mx-1">·</span><Zap size={14} className="text-[#80dfe9]" /> New perspectives</div>
         </div>
       </section>
+      <AdsterraBanner468 />
+      <AdsterraSideBanner />
       <section className="container pb-16 sm:pb-20">
         <Link href={`/${featured.slug}/`} className="feature-card group block p-7 sm:p-10">
           <div className="relative z-10 grid items-center gap-8 md:grid-cols-[1.2fr_.8fr]">
@@ -64,7 +67,9 @@ export default function HomePage() {
           </div>
         </Link>
       </section>
+      <AdsterraNativeBanner />
       <div className="container"><Explore /></div>
+      <div className="container"><AdsterraSmartlink /></div>
       <section className="container mb-20 mt-20">
         <div className="rounded-3xl border border-white/[.08] bg-[linear-gradient(110deg,rgba(155,135,255,.11),rgba(112,225,239,.06))] px-7 py-10 text-center sm:px-12 sm:py-14">
           <p className="text-xs font-bold uppercase tracking-[.18em] text-[#b9adff]">Keep your curiosity alive</p>
