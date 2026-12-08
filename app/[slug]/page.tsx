@@ -14,9 +14,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!question) return {};
   return {
     title: question.title,
-    description: question.excerpt,
+    description: `${question.excerpt} ${question.intro}`.slice(0, 155),
+    keywords: [question.title, `what if ${question.category.toLowerCase()}`, question.category, "thought experiment", "what if questions"],
     alternates: { canonical: `/${question.slug}/` },
-    openGraph: { title: question.title, description: question.excerpt, type: "article", url: `/${question.slug}/` }
+    openGraph: { title: question.title, description: `${question.excerpt} ${question.intro}`.slice(0, 200), type: "article", url: `/${question.slug}/`, siteName: "WhatIf World" },
+    twitter: { card: "summary", title: question.title, description: question.excerpt }
   };
 }
 
@@ -26,9 +28,9 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
   if (!question) notFound();
   const related = allQuestions.filter((item) => item.slug !== slug && item.category === question.category).slice(0, 3);
   const structuredData = [
-    { "@context": "https://schema.org", "@type": "Article", headline: question.title, description: question.excerpt, mainEntityOfPage: `https://whatif-world.pages.dev/${question.slug}/`, author: { "@type": "Organization", name: "WhatIf World" }, publisher: { "@type": "Organization", name: "WhatIf World" } },
+    { "@context": "https://schema.org", "@type": "Article", headline: question.title, description: question.excerpt, mainEntityOfPage: `https://whatif-world.pages.dev/${question.slug}/`, author: { "@type": "Organization", name: "WhatIf World" }, publisher: { "@type": "Organization", name: "WhatIf World" }, articleSection: question.category, keywords: [question.category, "what if", "thought experiment"], wordCount: [question.intro, ...question.sections.map((section) => section.body), question.takeaway].join(" ").split(/\s+/).length },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://whatif-world.pages.dev/" }, { "@type": "ListItem", position: 2, name: question.category, item: "https://whatif-world.pages.dev/#categories" }, { "@type": "ListItem", position: 3, name: question.title, item: `https://whatif-world.pages.dev/${question.slug}/` }] },
-    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: question.title, acceptedAnswer: { "@type": "Answer", text: question.intro } }, ...question.sections.map((section) => ({ "@type": "Question", name: section.heading, acceptedAnswer: { "@type": "Answer", text: section.body } }))] }
+    { "@context": "https://schema.org", "@type": "WebPage", name: question.title, description: question.excerpt, about: { "@type": "Thing", name: question.category }, isPartOf: { "@type": "WebSite", name: "WhatIf World", url: "https://whatif-world.pages.dev/" } }
   ];
   return (
     <main className="container max-w-[850px] pt-12 sm:pt-20">
