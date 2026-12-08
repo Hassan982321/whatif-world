@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Orbit, ArrowUpRight } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
   return (
@@ -14,7 +15,7 @@ export function SiteHeader() {
           <a className="transition hover:text-white" href="/#categories">Categories</a>
           <Link className="transition hover:text-white" href="/about/">About</Link>
         </nav>
-        <Link href="/#explore" className="secondary-btn !px-3 !py-2 text-[12px]">Start exploring <ArrowUpRight size={14} /></Link>
+        <div className="flex items-center gap-2"><ThemeToggle /><Link href="/#explore" className="secondary-btn !px-3 !py-2 text-[12px]">Start exploring <ArrowUpRight size={14} /></Link></div>
       </div>
     </header>
   );
