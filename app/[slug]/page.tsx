@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock3, Sparkles } from "lucide-react";
-import { questions } from "@/lib/questions";
+import { allQuestions } from "@/lib/expanded-questions";
 
 export function generateStaticParams() {
-  return questions.map((question) => ({ slug: question.slug }));
+  return allQuestions.map((question) => ({ slug: question.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const question = questions.find((item) => item.slug === slug);
+  const question = allQuestions.find((item) => item.slug === slug);
   if (!question) return {};
   return {
     title: question.title,
@@ -21,9 +21,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function QuestionPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const question = questions.find((item) => item.slug === slug);
+  const question = allQuestions.find((item) => item.slug === slug);
   if (!question) notFound();
-  const related = questions.filter((item) => item.slug !== slug && item.category === question.category).slice(0, 3);
+  const related = allQuestions.filter((item) => item.slug !== slug && item.category === question.category).slice(0, 3);
   return (
     <main className="container max-w-[850px] pt-12 sm:pt-20">
       <Link href="/#explore" className="mb-10 inline-flex items-center gap-2 text-sm text-[#9ba1b5] transition hover:text-white"><ArrowLeft size={15} /> Back to explore</Link>
