@@ -64,7 +64,37 @@ const angles = [
   { label: "happened in the future", slug: "future", prompt: "Consider how future societies might prepare for and respond to this possibility." },
   { label: "happened in ancient history", slug: "ancient-world", prompt: "Reimagine ancient societies facing this change with the tools and knowledge of their time." },
   { label: "affected every country", slug: "global-impact", prompt: "Look at how different regions might experience the change in different ways." },
-  { label: "created an unexpected opportunity", slug: "opportunity", prompt: "Look beyond the immediate disruption and consider possible benefits, adaptations, and trade-offs." }
+  { label: "created an unexpected opportunity", slug: "opportunity", prompt: "Look beyond the immediate disruption and consider possible benefits, adaptations, and trade-offs." },
+  { label: "suddenly vanished", slug: "vanished", prompt: "Imagine it disappeared without warning, and consider the immediate consequences." },
+  { label: "became twice as powerful", slug: "twice-as-powerful", prompt: "Explore what might happen if its influence or strength doubled." },
+  { label: "became ten times bigger", slug: "ten-times-bigger", prompt: "Consider the practical effects of a tenfold increase in scale." },
+  { label: "was discovered by scientists", slug: "scientists-discovered", prompt: "Imagine researchers made a surprising discovery about it." },
+  { label: "was controlled by humans", slug: "human-control", prompt: "Explore the opportunities and risks of people gaining direct control." },
+  { label: "could be switched off", slug: "switched-off", prompt: "Imagine it could be turned off temporarily and then restored." },
+  { label: "returned after 100 years", slug: "returned-after-century", prompt: "Consider how a world that had adapted would respond to its return." },
+  { label: "changed every 24 hours", slug: "changed-daily", prompt: "Explore a world where the situation changed from day to day." },
+  { label: "affected children first", slug: "children-first", prompt: "Consider how children, families, schools, and the next generation would be affected." },
+  { label: "affected animals first", slug: "animals-first", prompt: "Focus on wildlife, animal behaviour, habitats, and food webs." },
+  { label: "changed life in every city", slug: "every-city", prompt: "Explore how urban life, transport, housing, and public services would respond." },
+  { label: "changed life in every village", slug: "every-village", prompt: "Consider the effects on rural communities, farming, and local resources." },
+  { label: "became completely free", slug: "became-free", prompt: "Imagine access had no direct price, while considering supply, fairness, and sustainability." },
+  { label: "became extremely rare", slug: "became-rare", prompt: "Explore how scarcity could change value, access, and everyday decisions." },
+  { label: "was available to everyone", slug: "available-to-everyone", prompt: "Consider what universal access could mean for equality and opportunity." },
+  { label: "was available only at night", slug: "only-at-night", prompt: "Imagine it could happen only after sunset and how routines would adapt." },
+  { label: "stopped for one minute", slug: "stopped-one-minute", prompt: "Explore what a brief interruption could reveal about dependence and resilience." },
+  { label: "stopped for one day", slug: "stopped-one-day", prompt: "Consider the cascading effects of a full day without it." },
+  { label: "continued for 1,000 years", slug: "continued-millennium", prompt: "Imagine the long-term changes across generations and institutions." },
+  { label: "started tomorrow", slug: "started-tomorrow", prompt: "Think through the first day, first month, and first year of the change." },
+  { label: "happened in the ocean", slug: "happened-in-ocean", prompt: "Explore how the change might unfold in marine environments." },
+  { label: "happened in outer space", slug: "happened-in-space", prompt: "Consider the physics, engineering, and exploration challenges beyond Earth." },
+  { label: "happened during a global crisis", slug: "during-global-crisis", prompt: "Explore how an already stressed world might respond." },
+  { label: "created a new form of life", slug: "new-life", prompt: "Consider possible biological, ecological, and ethical consequences." },
+  { label: "changed the way humans communicate", slug: "changed-communication", prompt: "Explore effects on language, relationships, education, and information." },
+  { label: "changed the global economy", slug: "changed-economy", prompt: "Consider effects on jobs, trade, prices, and economic opportunity." },
+  { label: "made people rethink science", slug: "rethinking-science", prompt: "Explore which scientific assumptions would need to be tested again." },
+  { label: "created a new world record", slug: "new-world-record", prompt: "Imagine the social and cultural reaction to an unprecedented event." },
+  { label: "became part of everyday life", slug: "everyday-life", prompt: "Consider how habits, expectations, and institutions might gradually change." },
+  { label: "was different in every country", slug: "different-countries", prompt: "Explore why geography, resources, and culture could produce different outcomes." }
 ];
 
 const generated: Question[] = topics.flatMap((topic, topicIndex) =>
@@ -76,7 +106,7 @@ const generated: Question[] = topics.flatMap((topic, topicIndex) =>
       slug,
       title,
       category: topic.category,
-      readTime: "2 min read",
+      readTime: "3 min read",
       excerpt,
       intro: `${topic.detail} This thought experiment explores what might happen if ${topic.subject} ${angle.label}. The outcome would depend on the scale of the change, how quickly it happened, and how people and natural systems responded.`,
       sections: [
@@ -90,3 +120,7 @@ const generated: Question[] = topics.flatMap((topic, topicIndex) =>
 );
 
 export const allQuestions: Question[] = [...starterQuestions, ...generated];
+
+if (allQuestions.length < 2000) {
+  throw new Error(`Expected at least 2,000 questions, found ${allQuestions.length}`);
+}
