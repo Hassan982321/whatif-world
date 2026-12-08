@@ -6,14 +6,16 @@ export const dynamic = "force-static";
 const baseUrl = "https://whatif-world.pages.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = [
-    { url: baseUrl, changeFrequency: "weekly" as const, priority: 1 },
-    { url: `${baseUrl}/about/`, changeFrequency: "monthly" as const, priority: 0.5 }
+  const pages: MetadataRoute.Sitemap = [
+    { url: baseUrl, changeFrequency: "weekly", priority: 1 },
+    { url: `${baseUrl}/about/`, changeFrequency: "yearly", priority: 0.4 }
   ];
-  const articles = allQuestions.map((question) => ({
+
+  const articles: MetadataRoute.Sitemap = allQuestions.map((question) => ({
     url: `${baseUrl}/${question.slug}/`,
-    changeFrequency: "monthly" as const,
-    priority: 0.8
+    changeFrequency: "yearly",
+    priority: question.featured ? 0.9 : 0.7
   }));
-  return [...pages, ...articles].map((item) => ({ ...item, lastModified: new Date() }));
+
+  return [...pages, ...articles];
 }
