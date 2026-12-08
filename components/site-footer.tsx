@@ -3,7 +3,7 @@ import { Orbit, Heart } from "lucide-react";
 
 export function SiteFooter() {
   return (
-    <footer className="section-line mt-24">
+    <footer id="site-footer" className="section-line mt-24 scroll-mt-24">
       <div className="container grid gap-10 py-12 sm:grid-cols-[1.5fr_1fr_1fr]">
         <div>
           <Link href="/" className="mb-3 flex items-center gap-3">
