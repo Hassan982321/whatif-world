@@ -45,13 +45,14 @@ export function AdsterraNativeBanner() {
   );
 }
 
-function loadConfiguredBanner(key: string, height: number, width: number, scriptId: string, src: string) {
-  if (document.getElementById(scriptId)) return;
+function loadConfiguredBanner(key: string, height: number, width: number, scriptId: string, src: string, slotId: string) {
+  const slot = document.getElementById(slotId);
+  if (!slot || document.getElementById(scriptId)) return;
   const options = document.createElement("script");
   options.id = scriptId + "-options";
   options.text = "window.atOptions = { key: '" + key + "', format: 'iframe', height: " + height + ", width: " + width + ", params: {} };";
   document.head.appendChild(options);
-  addExternalScript(src, scriptId);
+  addExternalScript(src, scriptId, slot);
 }
 
 export function AdsterraBanner468() {
@@ -61,7 +62,8 @@ export function AdsterraBanner468() {
       60,
       468,
       "adsterra-468-script",
-      "https://bauval.org/22/f0532aab9f0157d40f38a821bd67d01b"
+      "https://bauval.org/22/f0532aab9f0157d40f38a821bd67d01b",
+      "adsterra-468-slot"
     );
   }, []);
 
@@ -82,13 +84,15 @@ export function AdsterraSideBanner() {
       600,
       160,
       "adsterra-160-script",
-      "https://bauval.org/22/68d80573d47ad9747c6fc820b1f8a62f"
+      "https://bauval.org/22/68d80573d47ad9747c6fc820b1f8a62f",
+      "adsterra-160-slot"
     );
   }, []);
 
   return (
     <aside className="ad-side-rail" aria-label="Advertisement">
       <p className="mb-2 text-center text-[10px] uppercase tracking-[.15em] text-[#858ba0]">Advertisement</p>
+      <div id="adsterra-160-slot" className="flex min-h-[600px] w-[160px] items-start justify-center" />
     </aside>
   );
 }
