@@ -48,3 +48,23 @@ a { color: inherit; text-decoration: none; }
   .question-card { min-height: 220px; }
   .article-content h2 { font-size: 22px; }
 }
+
+
+/* Premium refresh: clearer hierarchy, tactile controls, and accessible motion. */
+:focus-visible { outline: 2px solid #9bdeef; outline-offset: 3px; }
+.primary-btn, .secondary-btn { min-height: 46px; cursor: pointer; text-decoration: none; }
+.primary-btn { box-shadow: 0 8px 26px rgba(128,228,237,.09); }
+.secondary-btn { justify-content: center; }
+.question-card { position: relative; isolation: isolate; }
+.question-card:focus-visible { border-color: rgba(128,228,237,.7); }
+.nav-blur { box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+.feature-card { box-shadow: 0 22px 70px rgba(0,0,0,.18); }
+.input-dark { min-height: 50px; }
+.article-content { overflow-wrap: anywhere; }
+.article-content h2 { scroll-margin-top: 100px; }
+@media (hover: hover) {
+  .secondary-btn:hover { border-color: rgba(155,135,255,.35); transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
