@@ -13,7 +13,7 @@ export function SiteHeader() {
         <nav className="hidden items-center gap-8 text-[13px] font-medium text-[#a9aec0] sm:flex">
           <Link className="transition hover:text-white" href="/">Explore</Link>
           <a className="transition hover:text-white" href="/#categories">Categories</a>
-          <Link className="transition hover:text-white" href="/about/">About</Link>
+          <Link className="transition hover:text-white" href="/about/">About</Link><a className="transition hover:text-white" href="#site-footer">Footer</a>
         </nav>
         <div className="flex items-center gap-2"><ThemeToggle /><Link href="/#explore" className="secondary-btn !px-3 !py-2 text-[12px]">Start exploring <ArrowUpRight size={14} /></Link></div>
       </div>
