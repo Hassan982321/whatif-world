@@ -76,7 +76,7 @@ const generated: Question[] = topics.flatMap((topic, topicIndex) =>
       slug,
       title,
       category: topic.category,
-      readTime: "4 min read",
+      readTime: "2 min read",
       excerpt,
       intro: `${topic.detail} This thought experiment explores what might happen if ${topic.subject} ${angle.label}. The outcome would depend on the scale of the change, how quickly it happened, and how people and natural systems responded.`,
       sections: [
