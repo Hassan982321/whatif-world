@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock3, Sparkles } from "lucide-react";
 import { allQuestions } from "@/lib/expanded-questions";
-import { AdsterraNativeBanner, AdsterraSideBanner } from "@/components/adsterra-ads";
+import { AdsterraNativeBanner } from "@/components/adsterra-ads";
 
 export function generateStaticParams() {
   return allQuestions.map((question) => ({ slug: question.slug }));
@@ -45,7 +45,6 @@ export default async function QuestionPage({ params }: { params: Promise<{ slug:
         <p className="text-xs font-bold uppercase tracking-[.15em] text-[#c6baff]">Imagine this</p>
         <p className="display mt-4 text-xl leading-relaxed text-[#e7e6f4] sm:text-2xl">{question.excerpt}</p>
       </div>
-      <AdsterraSideBanner />
       <article className="article-content" itemScope itemType="https://schema.org/Article">
         <p className="text-lg leading-[1.9] text-[#d0d3df]">{question.intro}</p>
         {question.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p></section>)}
