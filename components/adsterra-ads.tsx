@@ -55,44 +55,47 @@ function loadConfiguredBanner(key: string, height: number, width: number, script
   addExternalScript(src, scriptId, slot);
 }
 
-export function AdsterraBanner468() {
+export function AdsterraBanner468({ placement = "default" }: { placement?: string }) {
+  const safePlacement = placement.replace(/[^a-zA-Z0-9_-]/g, "-");
+  const slotId = `adsterra-468-slot-${safePlacement}`;
+  const scriptId = `adsterra-468-script-${safePlacement}`;
   useEffect(() => {
     loadConfiguredBanner(
       "f0532aab9f0157d40f38a821bd67d01b",
       60,
       468,
-      "adsterra-468-script",
+      scriptId,
       "https://bauval.org/22/f0532aab9f0157d40f38a821bd67d01b",
-      "adsterra-468-slot"
+      slotId
     );
-  }, []);
+  }, [scriptId, slotId]);
 
   return (
     <div className="my-8 flex min-h-[90px] items-center justify-center overflow-hidden px-3">
       <div className="w-full max-w-[468px] text-center">
         <p className="mb-1 text-[10px] uppercase tracking-[.15em] text-[#858ba0]">Advertisement</p>
-        <div id="adsterra-468-slot" className="flex min-h-[60px] items-center justify-center" />
+        <div id={slotId} className="flex min-h-[60px] items-center justify-center" />
       </div>
     </div>
   );
 }
 
-export function AdsterraSideBanner() {
+export function AdsterraSideBanner({ placement = "detail" }: { placement?: string }) {
   useEffect(() => {
     loadConfiguredBanner(
       "68d80573d47ad9747c6fc820b1f8a62f",
       600,
       160,
-      "adsterra-160-script",
+      `adsterra-160-script-${placement}`,
       "https://bauval.org/22/68d80573d47ad9747c6fc820b1f8a62f",
-      "adsterra-160-slot"
+      `adsterra-160-slot-${placement}`
     );
   }, []);
 
   return (
     <aside className="ad-side-rail" aria-label="Advertisement">
       <p className="mb-2 text-center text-[10px] uppercase tracking-[.15em] text-[#858ba0]">Advertisement</p>
-      <div id="adsterra-160-slot" className="flex min-h-[600px] w-[160px] items-start justify-center" />
+      <div id={`adsterra-160-slot-${placement}`} className="flex min-h-[600px] w-[160px] items-start justify-center" />
     </aside>
   );
 }
