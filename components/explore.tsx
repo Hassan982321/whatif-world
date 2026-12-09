@@ -32,9 +32,9 @@ export function Explore() {
           <Search size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7d849b]" />
           <input className="input-dark" value={search} onChange={(e) => { setSearch(e.target.value); setVisibleCount(24); }} placeholder="Search 2,000+ what-if questions..." aria-label="Search questions" />
           {search && <button onClick={() => { setSearch(""); setVisibleCount(24); }} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9298ad]"><X size={15} /></button>}
-        </div>
           <AdsterraSmartlink compact />
         </div>
+      </div>
 
       <div className="mb-8 rounded-2xl border border-white/10 bg-white/[.025] p-5 sm:p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
