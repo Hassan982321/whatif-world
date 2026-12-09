@@ -116,6 +116,8 @@ html[data-theme="light"] .text-\[\#a0a6b9\], html[data-theme="light"] .text-\[\#
   min-height: 620px;
   text-align: center;
 }
+.ad-side-rail > div { min-height: 600px; }
+@media (max-width: 1470px) { .ad-side-rail { display: none; } }
 .ad-native { min-height: 120px; }
 @media (max-width: 1470px) {
   .ad-side-rail { display: none; }
