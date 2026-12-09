@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { AdsterraPopunder, AdsterraSocialBar, AdsterraBanner468, AdsterraSideBanner, AdsterraSmartlink } from "@/components/adsterra-ads";
+import { AdsterraPopunder, AdsterraSocialBar, AdsterraBanner468 } from "@/components/adsterra-ads";
 
 const siteUrl = "https://whatif-world.pages.dev";
 
@@ -71,10 +71,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
         <div className="site-shell">
           <SiteHeader />
-          <AdsterraBanner468 />
+          <AdsterraBanner468 placement="site-top" />
           {children}
-          <AdsterraSideBanner />
-          <AdsterraSmartlink />
+          <AdsterraBanner468 placement="site-footer" />
           <SiteFooter />
           <AdsterraSocialBar />
         </div>
