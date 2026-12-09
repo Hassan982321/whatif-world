@@ -47,11 +47,12 @@ export function Explore() {
             return question ? <Link key={slug} href={`/${slug}/`} className="rounded-full border border-white/10 bg-white/[.035] px-3 py-2 text-xs text-[#b8bdce] transition hover:border-[#a99aff]/50 hover:text-[#c8bdff]">{question.title}</Link> : null;
           })}
         </div>
-      </div>\n      <div id="categories" className="mb-7 flex scroll-mt-28 flex-wrap gap-2">
+      </div>
+      <div id="categories" className="mb-7 flex scroll-mt-28 flex-wrap gap-2">
         {categories.map((category) => <button key={category} onClick={() => { setActive(category); setVisibleCount(24); }} className={`rounded-full border px-4 py-2 text-xs font-semibold transition ${active === category ? "border-[#a99aff]/50 bg-[#a99aff]/15 text-[#d2caff]" : "border-white/10 bg-white/[.025] text-[#9ba1b5] hover:border-white/20 hover:text-white"}`}>{category}</button>)}
       </div>
       <div className="mb-4 flex items-center justify-between text-xs text-[#858ba0]"><span>Showing {Math.min(visibleCount, filtered.length)} of {filtered.length} matching · {allQuestions.length} total</span><span>Every card opens a full question page</span></div>
-      {filtered.length ? <><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {filtered.length ? <><div className="space-y-8">
         {[...Array(Math.ceil(Math.min(visibleCount, filtered.length) / 6))].map((_, groupIndex) => (
           <div key={groupIndex} className="contents">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
