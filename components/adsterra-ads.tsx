@@ -97,7 +97,18 @@ export function AdsterraSideBanner() {
   );
 }
 
-export function AdsterraSmartlink() {
+export function AdsterraSmartlink({ compact = false }: { compact?: boolean }) {
+  if (compact) {
+    return (
+      <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-[#a99aff]/20 bg-white/[.025] px-3 py-2.5">
+        <div className="min-w-0 text-left">
+          <p className="text-[9px] font-bold uppercase tracking-[.15em] text-[#a99aff]">Sponsored link</p>
+          <p className="truncate text-[11px] text-[#aeb4c7]">Discover something new from our sponsor</p>
+        </div>
+        <a href="https://araplhn.org/4/13243ec8585e706bac8b6505a250efe1" target="_blank" rel="sponsored noopener noreferrer" className="secondary-btn shrink-0 !px-3 !py-2 text-[11px]">Visit <span aria-hidden="true">↗</span></a>
+      </div>
+    );
+  }
   return (
     <div className="mx-auto my-12 max-w-[760px] rounded-2xl border border-[#a99aff]/20 bg-[linear-gradient(110deg,rgba(155,135,255,.09),rgba(112,225,239,.05))] p-6 text-center">
       <p className="mb-2 text-[10px] font-bold uppercase tracking-[.17em] text-[#a99aff]">Sponsored</p>
