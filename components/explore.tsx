@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Search, ArrowUpRight, Sparkles, Atom, Telescope, Users, Cpu, BookOpen, Clock3, X } from "lucide-react";
 import { categories } from "@/lib/questions";
 import { allQuestions } from "@/lib/expanded-questions";
+import { AdsterraSmartlink } from "@/components/adsterra-ads";
 
 const icons: Record<string, typeof Atom> = { Science: Atom, Space: Telescope, Humanity: Users, Future: Cpu, History: BookOpen, Technology: Cpu };
 
@@ -32,7 +33,8 @@ export function Explore() {
           <input className="input-dark" value={search} onChange={(e) => { setSearch(e.target.value); setVisibleCount(24); }} placeholder="Search 2,000+ what-if questions..." aria-label="Search questions" />
           {search && <button onClick={() => { setSearch(""); setVisibleCount(24); }} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9298ad]"><X size={15} /></button>}
         </div>
-      </div>
+          <AdsterraSmartlink compact />
+        </div>
 
       <div className="mb-8 rounded-2xl border border-white/10 bg-white/[.025] p-5 sm:p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
